@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#087e8b">
+<title>እናት ሆስፒታል | ENAT Hospital</title>
+
+<style>
+:root {
+  --bg:#f4f8fb;
+  --card:#fff;
+  --text:#183047;
+  --muted:#5d7080;
+  --primary:#087e8b;
+  --border:#dce6ec;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;font-family:Arial,"Noto Sans Ethiopic",sans-serif;
+  background:var(--bg);color:var(--text);line-height:1.7;
+  transition:background .25s,color .25s
+}
+body.dark{
+  --bg:#101b26;--card:#1b2a38;--text:#edf5fb;
+  --muted:#c0ccd7;--primary:#35bdc8;--border:#354756
+}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+button,.btn{
+  border:0;border-radius:7px;padding:11px 16px;
+  background:var(--primary);color:white;cursor:pointer;
+  display:inline-block
+}
+button:hover,.btn:hover{opacity:.88}
+header{
+  background:var(--card);border-bottom:1px solid var(--border);
+  padding:15px 5%;display:flex;justify-content:space-between;
+  align-items:center;flex-wrap:wrap;gap:15px
+}
+.site-name{color:var(--primary);font-size:20px;font-weight:bold}
+nav{display:flex;flex-wrap:wrap;gap:12px}
+nav a{font-size:14px;font-weight:bold}
+nav a:hover{color:var(--primary)}
+.header-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+.hero{
+  height:570px;position:relative;overflow:hidden;background:#183047
+}
+.slide{
+  position:absolute;inset:0;opacity:0;background-position:center;
+  background-size:cover;transition:opacity .8s
+}
+.slide.active{opacity:1}
+.slide:after{
+  content:"";position:absolute;inset:0;background:rgba(3,29,43,.58)
+}
+.hero-content{
+  position:relative;z-index:2;min-height:100%;display:flex;
+  flex-direction:column;align-items:center;justify-content:center;
+  color:white;text-align:center;padding:30px 7%
+}
+.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.3}
+.hero p{font-size:19px}
+.slider-controls{
+  position:absolute;z-index:3;bottom:18px;left:0;right:0;
+  display:flex;justify-content:center;gap:12px
+}
+.emergency{
+  background:#a9212b;color:white;padding:16px 5%;
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:12px
+}
+.emergency h2,.emergency p{margin:0}
+.emergency .btn{background:white;color:#a9212b}
+
+section{padding:55px 5%;scroll-margin-top:20px}
+.section-heading{text-align:center;margin-bottom:30px}
+.section-heading h2{margin-bottom:5px;font-size:30px}
+.section-heading p,.card p,.form-note{color:var(--muted)}
+.about-grid,.contact-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:25px;align-items:center
+}
+.about-grid img{
+  width:100%;height:330px;object-fit:cover;border-radius:12px
+}
+.cards{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px
+}
+.card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:12px;overflow:hidden
+}
+.card>img{
+  width:100%;height:210px;display:block;object-fit:cover
+}
+.card-body{padding:17px}
+.card-body h3{margin:0 0 8px}
+.card-body p{margin:5px 0 12px}
+.doctor-card{text-align:center;padding-top:22px}
+.doctor-card>img{
+  width:145px;height:145px;border-radius:50%;
+  border:4px solid var(--primary);object-fit:cover
+}
+.specialty{color:var(--primary)!important;font-weight:bold}
+.gallery-grid{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px
+}
+.gallery-grid img{
+  width:100%;height:190px;object-fit:cover;border-radius:9px
+}
+.info-strip{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:15px;margin-top:25px
+}
+.info-item{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:16px;text-align:center
+}
+.form-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:23px;margin-bottom:20px
+  }
+.form-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px
+}
+.field{display:flex;flex-direction:column;gap:5px}
+.field.full{grid-column:1/-1}
+label{font-weight:bold}
+input,select,textarea{
+  width:100%;padding:12px;background:var(--bg);color:var(--text);
+  border:1px solid var(--border);border-radius:7px
+}
+textarea{min-height:90px}
+.form-note{font-size:13px}
+.send-options{
+  display:none;margin-top:20px;padding:15px;
+  border:1px solid var(--border);border-radius:9px
+}
+.send-options.show{display:block}
+.btn-whatsapp{background:#16854a;margin:5px}
+.btn-sms{background:#385f9d;margin:5px}
+.map-area{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:20px;text-align:center
+}
+.map-frame{width:100%;height:350px;border:0;border-radius:10px}
+footer{background:#102c3b;color:white;text-align:center;padding:30px 5%}
+footer p{margin:8px}
+footer a{color:#35bdc8}
+
+.profile-modal{
+  display:none;position:fixed;z-index:100;inset:0;
+  background:rgba(0,0,0,.78);align-items:center;
+  justify-content:center;padding:18px
+}
+.profile-modal.show{display:flex}
+.profile-box{
+  background:var(--card);color:var(--text);padding:25px;
+  border-radius:12px;width:100%;max-width:450px;
+  text-align:center;max-height:90vh;overflow-y:auto
+}
+.profile-box img{
+  width:150px;height:150px;object-fit:cover;
+  border-radius:50%;border:4px solid var(--primary)
+}
+.profile-details{
+  text-align:left;background:var(--bg);padding:15px;
+  border-radius:9px;margin:15px 0
+}
+.profile-details p{overflow-wrap:anywhere}
+.profile-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+
+@media(max-width:900px){
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .about-grid,.contact-grid{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  header{position:relative}
+  nav{gap:9px}
+  .hero{height:470px}
+  section{padding:40px 5%}
+  .cards,.info-strip,.form-grid{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .field.full{grid-column:auto}
+}
+</style>
+</head>
+
+<body>
+<header>
+  <a class="site-name" href="#home"
+     data-am="እናት ሆስፒታል"
+     data-en="ENAT Hospital">እናት ሆስፒታል</a>
+
+  <nav>
+    <a href="#home" data-am="መነሻ" data-en="Home">መነሻ</a>
+    <a href="#about" data-am="ስለ እኛ" data-en="About">ስለ እኛ</a>
+    <a href="#services" data-am="አገልግሎቶች" data-en="Services">አገልግሎቶች</a>
+    <a href="#doctors" data-am="ዶክተሮች" data-en="Doctors">ዶክተሮች</a>
+    <a href="#gallery" data-am="ፎቶዎች" data-en="Gallery">ፎቶዎች</a>
+    <a href="#appointment" data-am="ቀጠሮ" data-en="Appointment">ቀጠሮ</a>
+    <a href="#registration" data-am="ምዝገባ" data-en="Registration">ምዝገባ</a>
+    <a href="#contact" data-am="አድራሻ" data-en="Contact">አድራሻ</a>
+  </nav>
+
+  <div class="header-actions">
+    <button id="languageBtn" type="button">English</button>
+    <button id="themeBtn" type="button">Dark mode</button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="slide active" style="background-image:url('hero1.jpg')"></div>
+  <div class="slide" style="background-image:url('hero2.jpg')"></div>
+  <div class="slide" style="background-image:url('hero3.jpg')"></div>
+  <div class="slide" style="background-image:url('hero4.jpg')"></div>
+
+  <div class="hero-content">
+    <h1 data-am="ወደ እናት ሆስፒታል እንኳን በደህና መጡ"
+        data-en="Welcome to ENAT Hospital">
+      ወደ እናት ሆስፒታል እንኳን በደህና መጡ
+    </h1>
+    <p data-am="በርህራሄ የተሞላ እንክብካቤና ሙያዊ አገልግሎት ለጤናዎ።"
+       data-en="Compassionate care and professional service for your health.">
+      በርህራሄ የተሞላ እንክብካቤና ሙያዊ አገልግሎት ለጤናዎ።
+    </p>
+    <a class="btn" href="#appointment"
+       data-am="ቀጠሮ ያስይዙ" data-en="Book an Appointment">ቀጠሮ ያስይዙ</a>
+  </div>
+  <div class="slider-controls">
+    <button id="prevSlide" type="button" aria-label="Previous photo">‹</button>
+    <button id="nextSlide" type="button" aria-label="Next photo">›</button>
+  </div>
+</section>
+<div class="emergency">
+  <div>
+    <h2 data-am="የአደጋ ጊዜ? አሁኑኑ ይደውሉ"
+        data-en="Emergency? Call us now">የአደጋ ጊዜ? አሁኑኑ ይደውሉ</h2>
+    <p>0922116611 | <span data-am="24 ሰዓት ክፍት" data-en="Open 24 hours">24 ሰዓት ክፍት</span></p>
+  </div>
+  <a class="btn" href="tel:0922116611"
+     data-am="ይደውሉ" data-en="Call Emergency">ይደውሉ</a>
+</div>
+
+<section id="about">
+  <div class="section-heading">
+    <h2 data-am="ስለ ሆስፒታላችን" data-en="About Our Hospital">ስለ ሆስፒታላችን</h2>
+    <p data-am="ጤናዎና ደህንነትዎ ለእኛ ወሳኝ ናቸው።"
+       data-en="Your health and well-being matter to us.">ጤናዎና ደህንነትዎ ለእኛ ወሳኝ ናቸው።</p>
+  </div>
+  <div class="about-grid">
+    <img src="hospital.jpg" alt="Hospital building">
+    <div>
+      <h3 data-am="በአክብሮት የሚሰጥ እንክብካቤ"
+          data-en="Care with compassion and respect">በአክብሮት የሚሰጥ እንክብካቤ</h3>
+      <p data-am="ስለሚገኙ አገልግሎቶችና የሕክምና መረጃ ለማረጋገጥ ሆስፒታሉን ያነጋግሩ።"
+         data-en="Contact the hospital to confirm available services.">
+        ስለሚገኙ አገልግሎቶችና የሕክምና መረጃ ለማረጋገጥ ሆስፒታሉን ያነጋግሩ።
+      </p>
+      <p><strong data-am="ስልክ፦" data-en="Phone:">ስልክ፦</strong>
+        <a href="tel:0922116611">0922116611</a></p>
+      <p><strong data-am="አድራሻ፦" data-en="Address:">አድራሻ፦</strong>
+        <span data-am="እንጅባራ፣ ኢትዮጵያ" data-en="Injibara, Ethiopia">እንጅባራ፣ ኢትዮጵያ</span></p>
+    </div>
+  </div>
+  <div class="info-strip">
+    <div class="info-item"><h3 data-am="24 ሰዓት አገልግሎት" data-en="24-Hour Service">24 ሰዓት አገልግሎት</h3><p data-am="ቀንና ሌሊት" data-en="Day and night">ቀንና ሌሊት</p></div>
+    <div class="info-item"><h3 data-am="ቀጠሮ" data-en="Appointments">ቀጠሮ</h3><p data-am="በድረገጹ ይጠይቁ" data-en="Request online">በድረገጹ ይጠይቁ</p></div>
+    <div class="info-item"><h3 data-am="ያነጋግሩን" data-en="Contact Us">ያነጋግሩን</h3><p>0922116611</p></div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="section-heading">
+    <h2 data-am="የምንሰጣቸው አገልግሎቶች" data-en="Our Services">የምንሰጣቸው አገልግሎቶች</h2>
+  </div>
+  <div class="cards">
+    <article class="card"><img src="service1.jpg" alt="Outpatient care"><div class="card-body"><h3 data-am="የውጭ ታካሚ አገልግሎት" data-en="Outpatient Care">የውጭ ታካሚ አገልግሎት</h3><p data-am="የምርመራና የምክክር አገልግሎት።" data-en="Consultation and assessment.">የምርመራና የምክክር አገልግሎት።</p></div></article>
+    <article class="card"><img src="service2.jpg" alt="Emergency care"><div class="card-body"><h3 data-am="የአደጋ ጊዜ ሕክምና" data-en="Emergency Care">የአደጋ ጊዜ ሕክምና</h3><p data-am="ለአደጋ ጊዜ ሆስፒታሉን ይደውሉ።" data-en="Call the hospital in an emergency.">ለአደጋ ጊዜ ሆስፒታሉን ይደውሉ።</p></div></article>
+    <article class="card"><img src="service3.jpg" alt="Laboratory"><div class="card-body"><h3 data-am="ላቦራቶሪ" data-en="Laboratory">ላቦራቶሪ</h3><p data-am="የላቦራቶሪ ምርመራ።" data-en="Laboratory testing.">የላቦራቶሪ ምርመራ።</p></div></article>
+    <article class="card"><img src="service4.jpg" alt="Maternal care"><div class="card-body"><h3 data-am="የእናቶች ጤና" data-en="Maternal Care">የእናቶች ጤና</h3><p data-am="የእናቶች ጤና ምክክር።" data-en="Maternal health consultation.">የእናቶች ጤና ምክክር።</p></div></article>
+    <article class="card"><img src="service5.jpg" alt="Nursing care"><div class="card-body"><h3 data-am="የነርስ እንክብካቤ" data-en="Nursing Care">የነርስ እንክብካቤ</h3><p data-am="ለታካሚዎች እንክብካቤና ድጋፍ።" data-en="Patient support and care.">ለታካሚዎች እንክብካቤና ድጋፍ።</p></div></article>
+    <article class="card"><img src="service6.jpg" alt="Pharmacy"><div class="card-body"><h3 data-am="ፋርማሲ" data-en="Pharmacy">ፋርማሲ</h3><p data-am="ስለ ፋርማሲ አገልግሎት ይጠይቁ።" data-en="Ask about pharmacy availability.">ስለ ፋርማሲ አገልግሎት ይጠይቁ።</p></div></article>
+  </div>
+</section>
+
+<section id="doctors">
+  <div class="section-heading">
+    <h2 data-am="የሕክምና ባለሙያዎቻችን" data-en="Our Medical Team">የሕክምና ባለሙያዎቻችን</h2>
+    <p data-am="ሙሉ መረጃ ለማየት View Profile የሚለውን ይጫኑ።"
+       data-en="Select View Profile to see each doctor's details.">
+      ሙሉ መረጃ ለማየት View Profile የሚለውን ይጫኑ።
+    </p>
+  </div>
+  <div class="cards" id="doctorCards"></div>
+</section>
+<section id="gallery">
+  <div class="section-heading"><h2 data-am="የሆስፒታሉ ፎቶዎች" data-en="Hospital Gallery">የሆስፒታሉ ፎቶዎች</h2></div>
+  <div class="gallery-grid">
+    <img src="gallery1.jpg" alt="Hospital photo 1">
+    <img src="gallery2.jpg" alt="Hospital photo 2">
+    <img src="gallery3.jpg" alt="Hospital photo 3">
+    <img src="gallery4.jpg" alt="Hospital photo 4">
+    <img src="gallery5.jpg" alt="Hospital photo 5">
+    <img src="gallery6.jpg" alt="Hospital photo 6">
+  </div>
+</section>
+
+<section id="appointment">
+  <div class="section-heading">
+    <h2 data-am="የቀጠሮ መጠየቂያ" data-en="Appointment Request">የቀጠሮ መጠየቂያ</h2>
+    <p data-am="ቅጹን ይሙሉና WhatsApp ወይም SMS ይምረጡ።" data-en="Complete the form and choose WhatsApp or SMS.">ቅጹን ይሙሉና WhatsApp ወይም SMS ይምረጡ።</p>
+  </div>
+  <div class="form-card">
+    <form id="appointmentForm">
+      <div class="form-grid">
+        <div class="field"><label data-am="ሙሉ ስም" data-en="Full name">ሙሉ ስም</label><input name="name" required></div>
+        <div class="field"><label data-am="ስልክ ቁጥር" data-en="Phone number">ስልክ ቁጥር</label><input name="phone" type="tel" required></div>
+        <div class="field"><label data-am="የሚፈልጉት ቀን" data-en="Preferred date">የሚፈልጉት ቀን</label><input name="date" type="date" required></div>
+        <div class="field"><label data-am="የሕክምና ክፍል" data-en="Department">የሕክምና ክፍል</label><select name="service" required><option value="">ይምረጡ</option><option>General Medicine</option><option>Maternal Health</option><option>Pediatrics</option><option>Laboratory</option><option>Other</option></select></div>
+        <div class="field full"><label data-am="ተጨማሪ ማስታወሻ" data-en="Additional note">ተጨማሪ ማስታወሻ</label><textarea name="note"></textarea></div>
+      </div>
+      <p class="form-note" data-am="ሆስፒታሉ እስኪመልስ ድረስ ቀጠሮዎ አልተረጋገጠም።" data-en="Your appointment is not confirmed until the hospital replies.">ሆስፒታሉ እስኪመልስ ድረስ ቀጠሮዎ አልተረጋገጠም።</p>
+      <button type="submit" data-am="መልዕክት አዘጋጅ" data-en="Prepare Message">መልዕክት አዘጋጅ</button>
+    </form>
+    <div class="send-options" id="appointmentOptions">
+      <p data-am="መልዕክቱን የሚልኩበትን ይምረጡ።" data-en="Choose how to send your message.">መልዕክቱን የሚልኩበትን ይምረጡ።</p>
+      <a class="btn btn-whatsapp" id="appointmentWA" href="#" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn btn-sms" id="appointmentSMS" href="#">SMS</a>
+    </div>
+  </div>
+</section>
+
+<section id="registration">
+  <div class="section-heading"><h2 data-am="የታካሚ ምዝገባ" data-en="Patient Registration">የታካሚ ምዝገባ</h2></div>
+  <div class="form-card">
+    <form id="registrationForm">
+      <div class="form-grid">
+        <div class="field"><label data-am="ሙሉ ስም" data-en="Full name">ሙሉ ስም</label><input name="name" required></div>
+        <div class="field"><label data-am="ስልክ ቁጥር" data-en="Phone number">ስልክ ቁጥር</label><input name="phone" type="tel" required></div>
+        <div class="field"><label data-am="ዕድሜ" data-en="Age">ዕድሜ</label><input name="age" type="number" min="0" max="120" required></div>
+        <div class="field"><label data-am="የምዝገባ ዓይነት" data-en="Registration type">የምዝገባ ዓይነት</label><select name="reason" required><option value="">ይምረጡ</option><option value="New patient">New patient / አዲስ ታካሚ</option><option value="Returning patient">Returning patient / ተመላላሽ ታካሚ</option></select></div>
+      </div>
+      <p class="form-note" data-am="ይህ ድረገጽ የታካሚ መዝገብ አያስቀምጥም።" data-en="This website does not store patient records.">ይህ ድረገጽ የታካሚ መዝገብ አያስቀምጥም።</p>
+      <button type="submit" data-am="የምዝገባ መልዕክት አዘጋጅ" data-en="Prepare Registration Message">የምዝገባ መልዕክት አዘጋጅ</button>
+    </form>
+    <div class="send-options" id="registrationOptions">
+      <p data-am="መልዕክቱን የሚልኩበትን ይምረጡ።" data-en="Choose how to send your message.">መልዕክቱን የሚልኩበትን ይምረጡ።</p>
+      <a class="btn btn-whatsapp" id="registrationWA" href="#" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn btn-sms" id="registrationSMS" href="#">SMS</a>
+    </div>
+  </div>
+</section>
+<section id="contact">
+  <div class="section-heading"><h2 data-am="መገኛና አድራሻ" data-en="Contact and Location">መገኛና አድራሻ</h2></div>
+  <div class="contact-grid">
+    <div class="form-card">
+      <h3 data-am="የሆስፒታሉ መረጃ" data-en="Hospital Contact">የሆስፒታሉ መረጃ</h3>
+      <p><strong data-am="ስልክ፦" data-en="Phone:">ስልክ፦</strong> <a href="tel:0922116611">0922116611</a></p>
+      <p><strong data-am="አድራሻ፦" data-en="Address:">አድራሻ፦</strong> <span data-am="እንጅባራ፣ ኢትዮጵያ" data-en="Injibara, Ethiopia">እንጅባራ፣ ኢትዮጵያ</span></p>
+      <p><strong>WhatsApp:</strong> <a href="https://wa.me/251922116611" target="_blank" rel="noopener">0922116611</a></p>
+      <p><strong>SMS:</strong> <a href="sms:0922116611">0922116611</a></p>
+      <a class="btn" href="https://maps.app.goo.gl/NWmhdUHNSfkzGjKZ8" target="_blank" rel="noopener"
+         data-am="ትክክለኛውን Google Maps ክፈት" data-en="Open Correct Google Maps Location">ትክክለኛውን Google Maps ክፈት</a>
+    </div>
+    <div class="map-area">
+      <h3 data-am="የሆስፒታሉ ካርታ" data-en="Hospital Map">የሆስፒታሉ ካርታ</h3>
+      <p data-am="ትክክለኛውን የሆስፒታል ቦታ ለማየት ከታች ያለውን ቁልፍ ይጫኑ።"
+         data-en="Use the button below to open the hospital's exact shared location.">
+        ትክክለኛውን የሆስፒታል ቦታ ለማየት ከታች ያለውን ቁልፍ ይጫኑ።
+      </p>
+      <a class="btn" href="https://maps.app.goo.gl/NWmhdUHNSfkzGjKZ8" target="_blank" rel="noopener"
+         data-am="ካርታውን ክፈት" data-en="Open Map">ካርታውን ክፈት</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p><strong data-am="እናት ሆስፒታል" data-en="ENAT Hospital">እናት ሆስፒታል</strong></p>
+  <p data-am="የሥራ ሰዓት፦ 24 ሰዓት | ስልክ፦ 0922116611" data-en="Working Hours: 24 Hours | Phone: 0922116611">የሥራ ሰዓት፦ 24 ሰዓት | ስልክ፦ 0922116611</p>
+  <p><a href="https://www.ytechdigitalsolutions.com" target="_blank" rel="noopener noreferrer">Designed &amp; Developed by Y Tech Digital Solutions</a></p>
+  <p>© <span id="year"></span> <span data-am="እናት ሆስፒታል። መብቱ በሕግ የተጠበቀ ነው።" data-en="ENAT Hospital. All Rights Reserved.">እናት ሆስፒታል። መብቱ በሕግ የተጠበቀ ነው።</span></p>
+</footer>
+
+<div class="profile-modal" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileName">
+  <div class="profile-box">
+    <button id="closeProfile" type="button" data-am="ዝጋ" data-en="Close">ዝጋ</button>
+    <div id="profileContent"></div>
+  </div>
+</div>
+
+<script>
+/* Language */
+let currentLanguage = "am";
+const languageBtn = document.getElementById("languageBtn");
+const themeBtn = document.getElementById("themeBtn");
+
+function updateLanguage() {
+  document.documentElement.lang = currentLanguage;
+  document.querySelectorAll("[data-am][data-en]").forEach(function(el) {
+    el.textContent = el.dataset[currentLanguage];
+  });
+  languageBtn.textContent = currentLanguage === "am" ? "English" : "አማርኛ";
+  updateThemeButton();
+  refreshDoctorCards();
+}
+languageBtn.addEventListener("click", function() {
+  currentLanguage = currentLanguage === "am" ? "en" : "am";
+  updateLanguage();
+});
+
+/* Dark / light mode */
+function updateThemeButton() {
+  const dark = document.body.classList.contains("dark");
+  themeBtn.textContent = dark ? "Light mode" : "Dark mode";
+}
+try {
+  if (localStorage.getItem("kidusTheme") === "dark") {
+    document.body.classList.add("dark");
+  }
+} catch(e) {}
+themeBtn.addEventListener("click", function() {
+  document.body.classList.toggle("dark");
+  try {
+    localStorage.setItem("kidusTheme",
+      document.body.classList.contains("dark") ? "dark" : "light");
+  } catch(e) {}
+  updateThemeButton();
+});
+
+/* Four-photo slider */
+const slides = Array.from(document.querySelectorAll(".slide"));
+let slideIndex = 0;
+function showSlide(index) {
+  slides[slideIndex].classList.remove("active");
+  slideIndex = (index + slides.length) % slides.length;
+  slides[slideIndex].classList.add("active");
+}
+document.getElementById("prevSlide").addEventListener("click", function() {
+  showSlide(slideIndex - 1);
+});
+document.getElementById("nextSlide").addEventListener("click", function() {
+  showSlide(slideIndex + 1);
+});
+setInterval(function() { showSlide(slideIndex + 1); }, 5000);
+/* Doctor information */
+const doctors = [
+  {
+    am:"ሰላማዊት ቶማስ", en:"Selamawit Tomas",
+    amSpec:"አጠቃላይ ሐኪም", enSpec:"General Practitioner",
+    experience:7, phone:"0922116611", img:"doctor1.jpg"
+  },
+  {
+    am:"አበበ ባልቻ", en:"Abebe Balcha",
+    amSpec:"የሕክምና ባለሙያ", enSpec:"Medical Practitioner",
+    experience:12, phone:"0922116611", img:"doctor2.jpg"
+  },
+  {
+    am:"ኬቤ ጥላሁን", en:"Kebe Tilahun",
+    amSpec:"የሕክምና ባለሙያ", enSpec:"Medical Practitioner",
+    experience:8, phone:"0922116611", img:"doctor3.jpg"
+  },
+  {
+    am:"ስሜነህ ምረት", en:"Simeneh Miret",
+    amSpec:"የሕክምና ባለሙያ", enSpec:"Medical Practitioner",
+    experience:3, phone:"0922116611", img:"doctor4.jpg"
+  },
+  {
+    am:"ሳምራዊት ተቻ", en:"Samrawit Techa",
+    amSpec:"የሕክምና ባለሙያ", enSpec:"Medical Practitioner",
+    experience:1, phone:"0922116611", img:"doctor5.jpg"
+  },
+  {
+    am:"ቀለሙ ቀባ", en:"Kelemu Keba",
+    amSpec:"የሕክምና ባለሙያ", enSpec:"Medical Practitioner",
+    experience:9, phone:"0922116611", img:"doctor6.jpg"
+  }
+];
+
+const doctorCards = document.getElementById("doctorCards");
+
+function doctorText(am, en) {
+  return currentLanguage === "am" ? am : en;
+}
+
+function renderDoctors() {
+  doctorCards.innerHTML = "";
+
+  doctors.forEach(function(d, i) {
+    const article = document.createElement("article");
+    article.className = "card doctor-card";
+
+    const img = document.createElement("img");
+    img.src = d.img;
+    img.alt = doctorText(d.am, d.en);
+    img.loading = "lazy";
+
+    const body = document.createElement("div");
+    body.className = "card-body";
+
+    const name = document.createElement("h3");
+    name.textContent = doctorText(d.am, d.en);
+
+    const specialty = document.createElement("p");
+    specialty.className = "specialty";
+    specialty.textContent = doctorText(d.amSpec, d.enSpec);
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = currentLanguage === "am" ? "ፕሮፋይል ይመልከቱ" : "View Profile";
+    button.addEventListener("click", function() {
+      openDoctor(i);
+    });
+
+    body.append(name, specialty, button);
+    article.append(img, body);
+    doctorCards.appendChild(article);
+  });
+}
+
+function refreshDoctorCards() {
+  if (doctorCards) renderDoctors();
+}
+
+function openDoctor(i) {
+  const d = doctors[i];
+  const content = document.getElementById("profileContent");
+  content.innerHTML = "";
+
+  const img = document.createElement("img");
+  img.src = d.img;
+  img.alt = doctorText(d.am, d.en);
+
+  const name = document.createElement("h2");
+  name.id = "profileName";
+  name.textContent = doctorText(d.am, d.en);
+
+  const specialty = document.createElement("p");
+  specialty.className = "specialty";
+  specialty.textContent = doctorText(d.amSpec, d.enSpec);
+
+  const details = document.createElement("div");
+  details.className = "profile-details";
+
+  const exp = document.createElement("p");
+  exp.textContent = (currentLanguage === "am" ? "የሥራ ልምድ፦ " : "Experience: ")
+    + d.experience + (currentLanguage === "am" ? " ዓመት" : " years");
+
+  const phone = document.createElement("p");
+  phone.textContent = (currentLanguage === "am" ? "ስልክ ቁጥር፦ " : "Phone: ")
+    + d.phone;
+
+  const call = document.createElement("a");
+  call.className = "btn";
+  call.href = "tel:" + d.phone;
+  call.textContent = currentLanguage === "am" ? "ዶክተሩን ይደውሉ" : "Call Doctor";
+
+  details.append(exp, phone);
+  const actions = document.createElement("div");
+  actions.className = "profile-actions";
+  actions.appendChild(call);
+  content.append(img, name, specialty, details, actions);
+
+  document.getElementById("profileModal").classList.add("show");
+  document.getElementById("closeProfile").focus();
+}
+function closeProfile() {
+  document.getElementById("profileModal").classList.remove("show");
+}
+document.getElementById("closeProfile").addEventListener("click", closeProfile);
+document.getElementById("profileModal").addEventListener("click", function(e) {
+  if (e.target.id === "profileModal") closeProfile();
+});
+document.addEventListener("keydown", function(e) {
+  if (e.key === "Escape") closeProfile();
+});
+/* Appointment and registration forms */
+const hospitalPhone = "0922116611";
+const whatsappNumber = "251922116611";
+
+function setupForm(formId, optionsId, waId, smsId, type) {
+  const form = document.getElementById(formId);
+
+  form.addEventListener("submit", function(e) {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+
+    const fd = new FormData(form);
+    const en = currentLanguage === "en";
+    let lines;
+
+    if (type === "appointment") {
+      lines = [
+        en ? "ENAT Hospital - Appointment Request" : "እናት ሆስፒታል - የቀጠሮ ጥያቄ",
+        (en ? "Name: " : "ስም፦ ") + fd.get("name"),
+        (en ? "Phone: " : "ስልክ፦ ") + fd.get("phone"),
+        (en ? "Date: " : "ቀን፦ ") + fd.get("date"),
+        (en ? "Department: " : "የሕክምና ክፍል፦ ") + fd.get("service"),
+        fd.get("note") ? (en ? "Note: " : "ማስታወሻ፦ ") + fd.get("note") : ""
+      ];
+    } else {
+      lines = [
+        en ? "ENAT Hospital - Registration" : "እናት ሆስፒታል - የምዝገባ ጥያቄ",
+        (en ? "Name: " : "ስም፦ ") + fd.get("name"),
+        (en ? "Phone: " : "ስልክ፦ ") + fd.get("phone"),
+        (en ? "Age: " : "ዕድሜ፦ ") + fd.get("age"),
+        (en ? "Type: " : "ዓይነት፦ ") + fd.get("reason")
+      ];
+    }
+
+    const message = encodeURIComponent(lines.filter(Boolean).join("\n"));
+    document.getElementById(waId).href =
+      "https://wa.me/" + whatsappNumber + "?text=" + message;
+    document.getElementById(smsId).href =
+      "sms:" + hospitalPhone + "?body=" + message;
+
+    const options = document.getElementById(optionsId);
+    options.classList.add("show");
+    options.scrollIntoView({behavior:"smooth", block:"nearest"});
+  });
+}
+
+setupForm("appointmentForm","appointmentOptions","appointmentWA","appointmentSMS","appointment");
+setupForm("registrationForm","registrationOptions","registrationWA","registrationSMS","registration");
+
+document.getElementById("year").textContent = new Date().getFullYear();
+renderDoctors();
+updateLanguage();
+</script>
+</body>
+</html>
